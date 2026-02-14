@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Valentine For You ❤️</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+* { margin:0; padding:0; box-sizing:border-box; font-family:'Poppins',sans-serif; }
+body {
+  height:100vh; background:linear-gradient(135deg,#ff9ecf,#ff4d88); 
+  display:flex; justify-content:center; align-items:center; overflow:hidden; position:relative;
+}
+
+/* Container */
+.container {
+  text-align:center; color:white; animation:fadeIn 1.5s ease forwards; opacity:0;
+}
+
+h1 { font-size:2rem; margin-bottom:30px; animation:floatText 3s ease-in-out infinite; }
+
+/* Button umum diubah menjadi gradient style */
+button {
+  padding: 15px 40px;                  /* lebih lebar seperti yes-btn */
+  font-size: 1rem;
+  border: none;
+  border-radius: 50px;                 /* pill shape */
+  background: linear-gradient(45deg, #ff8cb6, #fc98bd);  /* gradient pink */
+  color: white;                         /* teks putih */
+  font-weight: 600;                     /* lebih tebal */
+  cursor: pointer;
+  transition: 0.3s ease;
+  box-shadow: 0 10px 25px rgba(255, 0, 120, 0.4);       /* shadow lebih soft */
+}
+
+button:hover {
+  transform: scale(1.1);               /* efek hover */
+  /* opsional: bisa beri gradient sedikit berubah, tapi bisa dibiarkan */
+}
+
+
+/* Dudu GIF */
+.dudu-container{ margin-top:20px; display:flex; justify-content:center; }
+.dudu-img{ width:180px; animation:floatDudu 4s ease-in-out infinite; filter:drop-shadow(0 15px 25px rgba(0,0,0,0.25)); }
+@keyframes floatDudu{0%{transform:translateY(0);}50%{transform:translateY(-12px);}100%{transform:translateY(0);}}
+
+/* Floating hearts */
+.heart{
+  position:absolute; font-size:18px; animation:float 6s linear infinite; opacity:0.7;
+}
+@keyframes float{
+  0%{transform:translateY(100vh); opacity:0;}
+  30%{opacity:1;}
+  100%{transform:translateY(-10vh); opacity:0;}
+}
+
+/* Animations */
+@keyframes fadeIn{ to{opacity:1;} }
+@keyframes floatText{ 0%,100%{transform:translateY(0);}50%{transform:translateY(-8px);} }
+
+/* Cursor Heart Trail */
+.cursor-heart{
+  position:absolute;
+  pointer-events:none;
+  font-size:18px;
+  animation:fadeTrail 1s linear forwards;
+  z-index:9999;
+}
+
+@keyframes fadeTrail{
+  0%{
+    opacity:1;
+    transform:translateY(0) scale(1);
+  }
+  100%{
+    opacity:0;
+    transform:translateY(-25px) scale(1.4);
+  }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <h1>Tapi janji ya rayain valentine di Bandung!! 💕</h1>
+  <div class="dudu-container">
+    <img src="image/bubu2.gif" alt="Dudu Love" class="dudu-img">
+  </div>
+  <br>
+  <button onclick="celebrate()">iyaa canciiknya masss 😘</button>
+</div>
+
+<script>
+// Floating hearts like second code
+function createHeart(){
+  const heart = document.createElement("div");
+  heart.classList.add("heart");
+  heart.innerHTML = "💗";
+  heart.style.left = Math.random()*100 + "vw";
+  heart.style.fontSize = (Math.random()*20 + 15) + "px";
+  document.body.appendChild(heart);
+  setTimeout(()=>heart.remove(),6000);
+}
+setInterval(createHeart,500);
+
+// Celebrate button
+function celebrate(){
+  explodeHearts();
+  setTimeout(()=> window.location.href="memories.html",800);
+}
+
+// Explosion hearts on click
+function explodeHearts(){
+  for(let i=0;i<20;i++){
+    const heart=document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML="💖";
+    heart.style.left="50%";
+    heart.style.top="50%";
+    heart.style.fontSize=(Math.random()*25+15)+"px";
+    heart.style.transform=`translate(${Math.random()*200-100}px,${Math.random()*200-100}px)`;
+    document.body.appendChild(heart);
+    setTimeout(()=>heart.remove(),1000);
+  }
+}
+
+
+/* Cursor Love Trail */
+document.addEventListener("mousemove",(e)=>{
+  const heart=document.createElement("div");
+  heart.classList.add("cursor-heart");
+  heart.innerHTML="💗";
+  heart.style.left=e.pageX+"px";
+  heart.style.top=e.pageY+"px";
+  document.body.appendChild(heart);
+
+  setTimeout(()=>{
+    heart.remove();
+  },1000);
+});
+</script>
+
+</body>
+</html>

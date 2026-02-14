@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Love 💖</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --pink-main:#FF6FA5;
+  --rose:#FF4D8D;
+  --berry:#C2185B;
+}
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Poppins',sans-serif;
+}
+
+body{
+  height:100vh;
+  overflow:hidden;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  position:relative;
+  background:linear-gradient(135deg,#ff6fa5,#ff4d8d,#c2185b,#ff9ed2);
+  background-size:300% 300%;
+  animation:bgMove 12s ease infinite;
+}
+
+@keyframes bgMove{
+  0%{background-position:0% 50%;}
+  50%{background-position:100% 50%;}
+  100%{background-position:0% 50%;}
+}
+
+/* Card */
+.card{
+  backdrop-filter:blur(25px);
+  background:rgba(255,255,255,0.15);
+  border:1px solid rgba(255,255,255,0.3);
+  padding:40px;
+  border-radius:35px;
+  text-align:center;
+  max-width:520px;
+  box-shadow:0 25px 60px rgba(0,0,0,0.3);
+  z-index:2;
+  animation:fadeUp 1.2s ease;
+}
+
+@keyframes fadeUp{
+  from{opacity:0; transform:translateY(40px);}
+  to{opacity:1; transform:translateY(0);}
+}
+
+h1{
+  font-size:2.7rem;
+  color:white;
+  margin-bottom:20px;
+}
+
+p{
+  color:white;
+  margin-bottom:30px;
+  line-height:1.6;
+}
+
+.choice-container{
+  display:flex;
+  justify-content:center;
+  gap:20px;
+  margin-top:20px;
+  position:relative;
+}
+
+.yes-btn{
+  padding:15px 40px;
+  border:none;
+  border-radius:50px;
+  background:linear-gradient(45deg,#ff6fa5,#ff8cb6);
+  color:white;
+  font-weight:600;
+  cursor:pointer;
+  transition:0.3s ease;
+  box-shadow:0 10px 25px rgba(255,0,120,0.4);
+}
+
+.yes-btn:hover{
+  transform:scale(1.1);
+}
+
+.no-btn{
+  padding:15px 40px;
+  border:none;
+  border-radius:50px;
+  background:linear-gradient(45deg,#999,#bbb);
+  color:white;
+  font-weight:600;
+  cursor:pointer;
+  position:relative;
+  transition:0.2.5s ease;
+}
+
+
+.response-text{
+  margin-top:25px;
+  font-size:1.3rem;
+  font-weight:500;
+  color:white;
+  opacity:0;
+  transform:translateY(20px);
+  transition:0.5s ease;
+}
+
+.response-text.show{
+  opacity:1;
+  transform:translateY(0);
+}
+
+
+/* Floating Hearts */
+.heart{
+  position:absolute;
+  font-size:20px;
+  animation:float 6s linear infinite;
+  opacity:0.7;
+}
+
+@keyframes float{
+  0%{transform:translateY(100vh); opacity:0;}
+  30%{opacity:1;}
+  100%{transform:translateY(-10vh); opacity:0;}
+}
+
+/* Sparkle */
+.sparkle{
+  position:absolute;
+  width:4px;
+  height:4px;
+  background:white;
+  border-radius:50%;
+  animation:twinkle 3s infinite alternate;
+}
+
+@keyframes twinkle{
+  from{opacity:0.3;}
+  to{opacity:1;}
+}
+
+/* Explosion */
+.explosion{
+  position:absolute;
+  font-size:22px;
+  animation:explode 1s ease-out forwards;
+}
+
+@keyframes explode{
+  0%{opacity:1; transform:translate(0,0);}
+  100%{
+    opacity:0;
+    transform:translate(var(--x),var(--y)) scale(1.8);
+  }
+}
+
+@keyframes fall{
+  to{transform:translateY(100vh) rotate(360deg); opacity:0;}
+}
+
+.cursor-heart{
+  position:absolute;
+  pointer-events:none;
+  font-size:18px;
+  animation:fadeTrail 1s linear forwards;
+  z-index:9999;
+}
+
+@keyframes fadeTrail{
+  0%{
+    opacity:1;
+    transform:translateY(0) scale(1);
+  }
+  100%{
+    opacity:0;
+    transform:translateY(-25px) scale(1.4);
+  }
+}
+
+.dudu-container{
+  display:flex;
+  justify-content:center;
+  margin-bottom:25px;
+}
+
+.dudu-img{
+  width:170px;
+  animation:floatDudu 4s ease-in-out infinite;
+  transition:0.3s ease;
+}
+
+.dudu-img:hover{
+  transform:scale(1.08);
+}
+
+@keyframes floatDudu{
+  0%{transform:translateY(0px);}
+  50%{transform:translateY(-12px);}
+  100%{transform:translateY(0px);}
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="card">
+  <h1>Happy Valentine 💕</h1>
+  <p>Happy Valentine ya mas dikaa walaupun kamu di surabaya kita tetep rayain valentine 💖</p>
+
+  <div class="dudu-container">
+    <img src="image/dudu.gif" alt="Dudu Love" class="dudu-img">
+  </div>
+
+  <div class="choice-container">
+    <button class="yes-btn" onclick="sayYes()">YES 💖</button>
+    <button class="no-btn" id="noBtn">NO 😒</button>
+  </div>
+
+  <div class="response-text" id="responseText"></div>
+</div>
+
+<script>
+
+/* Sparkle Background */
+
+const noBtn = document.getElementById("noBtn");
+const card = document.querySelector(".card");
+
+card.addEventListener("mousemove", (e) => {
+
+  const btnRect = noBtn.getBoundingClientRect();
+  const distance = Math.hypot(
+    e.clientX - (btnRect.left + btnRect.width / 2),
+    e.clientY - (btnRect.top + btnRect.height / 2)
+  );
+
+  if (distance < 120) { // jarak sensitif
+    const angle = Math.atan2(
+      btnRect.top + btnRect.height / 2 - e.clientY,
+      btnRect.left + btnRect.width / 2 - e.clientX
+    );
+
+    const moveX = Math.cos(angle) * 80;
+    const moveY = Math.sin(angle) * 80;
+
+    noBtn.style.transform = `translate(${moveX}px, ${moveY}px)`;
+  }
+});
+
+function sayYes(){
+  window.location.href = "validasi.html";
+}
+
+for(let i=0;i<50;i++){
+  const sparkle=document.createElement("div");
+  sparkle.classList.add("sparkle");
+  sparkle.style.left=Math.random()*100+"vw";
+  sparkle.style.top=Math.random()*100+"vh";
+  document.body.appendChild(sparkle);
+}
+
+/* Floating Hearts */
+function createHeart(){
+  const heart=document.createElement("div");
+  heart.classList.add("heart");
+  heart.innerHTML="💗";
+  heart.style.left=Math.random()*100+"vw";
+  heart.style.fontSize=(Math.random()*20+15)+"px";
+  document.body.appendChild(heart);
+  setTimeout(()=>heart.remove(),6000);
+}
+setInterval(createHeart,500);
+
+/* Explosion */
+function explodeHearts(){
+  for(let i=0;i<20;i++){
+    const heart=document.createElement("div");
+    heart.classList.add("explosion");
+    heart.innerHTML="💖";
+    heart.style.left="50%";
+    heart.style.top="50%";
+    heart.style.setProperty('--x',(Math.random()*400-200)+"px");
+    heart.style.setProperty('--y',(Math.random()*400-200)+"px");
+    document.body.appendChild(heart);
+    setTimeout(()=>heart.remove(),1000);
+  }
+}
+
+/* No Escape */
+function moveNo(btn){
+  btn.style.position="absolute";
+  btn.style.top=Math.random()*80+"%";
+  btn.style.left=Math.random()*80+"%";
+}
+
+/* Yes Selected */
+function yesLove(){
+  document.getElementById("loveText").innerHTML=
+  "YAAAYYY 💞 Kamu resmi jadi Valentine aku selamanyaaa 💍✨";
+  confetti();
+}
+
+/* Confetti */
+function confetti(){
+  for(let i=0;i<80;i++){
+    const conf=document.createElement("div");
+    conf.innerHTML="💗";
+    conf.style.position="absolute";
+    conf.style.left=Math.random()*100+"vw";
+    conf.style.top="-10px";
+    conf.style.fontSize=(Math.random()*20+15)+"px";
+    conf.style.animation="fall 3s linear forwards";
+    document.body.appendChild(conf);
+    setTimeout(()=>conf.remove(),3000);
+  }
+}
+
+/* Cursor Love Trail */
+document.addEventListener("mousemove",(e)=>{
+  const heart=document.createElement("div");
+  heart.classList.add("cursor-heart");
+  heart.innerHTML="💗";
+  heart.style.left=e.pageX+"px";
+  heart.style.top=e.pageY+"px";
+  document.body.appendChild(heart);
+
+  setTimeout(()=>{
+    heart.remove();
+  },1000);
+});
+
+</script>
+
+</body>
+</html>
